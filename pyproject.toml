@@ -29,11 +29,10 @@ classifiers = [
   "Topic :: Software Development :: Version Control :: Git",
 ]
 
-# Fill these in once the GitHub repo exists (see RELEASING.md), e.g.
-# [project.urls]
-# Homepage = "https://github.com/<you>/git-insight"
-# Issues = "https://github.com/<you>/git-insight/issues"
-# Changelog = "https://github.com/<you>/git-insight/blob/main/CHANGELOG.md"
+[project.urls]
+Homepage = "https://github.com/coDey1410/git-insight"
+Issues = "https://github.com/coDey1410/git-insight/issues"
+Changelog = "https://github.com/coDey1410/git-insight/blob/main/CHANGELOG.md"
 
 [project.scripts]
 git-insight = "git_insight.cli:main"

@@ -4,7 +4,7 @@
 
 1. **Create the GitHub repo** (public) and push:
    ```bash
-   git remote add origin https://github.com/<you>/git-insight.git
+   git remote add origin https://github.com/coDey1410/git-insight.git
    git push -u origin main
    ```
 2. **Fill in the project URLs** in `pyproject.toml` (the commented `[project.urls]` block) and, optionally, an `authors = [{ name = "..." }]` line. Commit and push.
@@ -12,7 +12,7 @@
 4. **Register a Trusted Publisher on PyPI** (no API tokens needed):
    - Sign in at <https://pypi.org> (enable 2FA).
    - Go to *Your account → Publishing → Add a new pending publisher*.
-   - PyPI project name: `git-insight` · Owner: `<you>` · Repository: `git-insight` · Workflow: `release.yml` · Environment: `pypi`.
+   - PyPI project name: `git-insight` · Owner: `coDey1410` · Repository: `git-insight` · Workflow: `release.yml` · Environment: `pypi`.
 5. **Create the `pypi` environment on GitHub**: repo *Settings → Environments → New environment → `pypi`*. Optionally add yourself as a required reviewer so every upload waits for your click.
 
 ## Each release

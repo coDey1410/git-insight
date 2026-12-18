@@ -1,5 +1,7 @@
 # git-insight
 
+[![CI](https://github.com/coDey1410/git-insight/actions/workflows/ci.yml/badge.svg)](https://github.com/coDey1410/git-insight/actions/workflows/ci.yml)
+
 An interactive web dashboard for **any Git repository**. Run one command inside a repo — from VS Code, JetBrains, Xcode, or a plain terminal — and a page opens in your browser showing your commits, status, branches and worktrees as real graphs, plus A-to-Z statistics.
 
 No dependencies: Python 3.9+ and `git`. Works offline. Read-only — it never changes your repo.
