@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>git-insight</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23f97316'/%3E%3Ccircle cx='8' cy='24' r='4' fill='%23f97316'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%233b82f6'/%3E%3Cpath d='M8 12v8M8 12c0 4 16 0 16 4' stroke='%2394a3b8' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="8" cy="7" r="4" fill="var(--c0)"/><circle cx="8" cy="25" r="4" fill="var(--c0)"/><circle cx="24" cy="16" r="4" fill="var(--c1)"/><path d="M8 11v10M8 11c0 5 16 0 16 5" stroke="var(--muted)" stroke-width="2" fill="none"/></svg>
+    <div>
+      <div class="brand-name">git-insight</div>
+      <div class="repo-line"><span id="repo-name">…</span> <span id="repo-head" class="pill"></span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview" role="tab">Overview</button>
+    <button class="tab" data-tab="graph" role="tab">Commit graph</button>
+    <button class="tab" data-tab="branches" role="tab">Branches &amp; worktrees</button>
+    <button class="tab" data-tab="stats" role="tab">Statistics</button>
+  </nav>
+  <div class="actions">
+    <label class="live" title="Refresh automatically when the repository changes">
+      <input type="checkbox" id="live" checked> <span class="dot"></span> Live
+    </label>
+    <button id="refresh" class="icon-btn" title="Refresh now">⟳</button>
+    <button id="theme" class="icon-btn" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<main>
+  <div id="error" class="error hidden"></div>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="panel active">
+    <div class="cards" id="ov-cards"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>Working tree status</h2><span id="st-badge" class="pill"></span></div>
+        <div id="ov-status"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Recent commits</h2><a href="#" data-goto="graph" class="link">Open graph →</a></div>
+        <div id="ov-recent" class="recent"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>Mini branch map</h2><a href="#" data-goto="branches" class="link">Open full map →</a></div>
+        <div id="ov-mini" class="mini-graph"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Last 26 weeks</h2></div>
+        <div id="ov-calendar"></div>
+        <div id="ov-facts" class="facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMIT GRAPH -->
+  <section id="tab-graph" class="panel">
+    <div class="toolbar">
+      <input id="g-search" type="search" placeholder="Search message, author, hash…">
+      <select id="g-branch"><option value="">All branches</option></select>
+      <select id="g-author"><option value="">All authors</option></select>
+      <span class="sep"></span>
+      <button class="btn" id="g-zoom-out" title="Zoom out">−</button>
+      <span id="g-zoom-label" class="muted">100%</span>
+      <button class="btn" id="g-zoom-in" title="Zoom in">+</button>
+      <button class="btn" id="g-head">Jump to HEAD</button>
+      <span id="g-count" class="muted"></span>
+    </div>
+    <div class="graph-wrap">
+      <div id="g-scroll" class="g-scroll"><svg id="g-svg"></svg></div>
+      <aside id="g-detail" class="detail hidden"></aside>
+    </div>
+    <p class="hint">Drag to pan · Ctrl/⌘ + wheel to zoom · Click a commit for details</p>
+  </section>
+
+  <!-- BRANCHES & WORKTREES -->
+  <section id="tab-branches" class="panel">
+    <div class="toolbar">
+      <label><input type="checkbox" id="b-remotes" checked> Remote branches</label>
+      <label><input type="checkbox" id="b-worktrees" checked> Worktrees</label>
+      <label><input type="checkbox" id="b-merged" checked> Merged branches</label>
+      <span class="sep"></span>
+      <button class="btn" id="b-reset">Re-layout</button>
+      <div class="legend">
+        <span><i class="lg default"></i>default</span>
+        <span><i class="lg local"></i>local</span>
+        <span><i class="lg remote"></i>remote</span>
+        <span><i class="lg wt"></i>worktree</span>
+        <span><i class="lg merged"></i>merged</span>
+      </div>
+    </div>
+    <div class="graph-wrap">
+      <div class="net-wrap"><svg id="b-svg"></svg></div>
+      <aside id="b-detail" class="detail hidden"></aside>
+    </div>
+    <p class="hint">Drag nodes to rearrange · Drag background to pan · Ctrl/⌘ + wheel or pinch to zoom · Click a node for details</p>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>Branches</h2></div><div id="b-table" class="table-wrap"></div></div>
+      <div class="card"><div class="card-h"><h2>Worktrees</h2></div><div id="w-table" class="table-wrap"></div></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="tab-stats" class="panel">
+    <div class="cards" id="s-cards"></div>
+    <div class="card"><div class="card-h"><h2>Commits over time</h2><span class="muted" id="s-time-note"></span></div><div id="s-time" class="chart"></div></div>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>When commits happen</h2><span class="muted">weekday × hour</span></div><div id="s-heat" class="chart"></div></div>
+      <div class="card"><div class="card-h"><h2>Lines added vs removed</h2><span class="muted">per month</span></div><div id="s-lines" class="chart"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>Top contributors</h2></div><div id="s-contrib" class="chart"></div></div>
+      <div class="card"><div class="card-h"><h2>Files by type</h2></div><div id="s-kinds" class="chart"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>Most-changed files</h2></div><div id="s-files" class="chart"></div></div>
+      <div class="card"><div class="card-h"><h2>Commit message types</h2><span class="muted">conventional-commit prefixes</span></div><div id="s-types" class="chart"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-h"><h2>Commits by weekday</h2></div><div id="s-weekday" class="chart"></div></div>
+      <div class="card"><div class="card-h"><h2>Commits by hour</h2></div><div id="s-hour" class="chart"></div></div>
+    </div>
+    <div class="card"><div class="card-h"><h2>Contributors</h2></div><div id="s-contrib-table" class="table-wrap"></div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h"><h2>Tags &amp; releases</h2></div><div id="s-tags"></div></div>
+      <div class="card"><div class="card-h"><h2>Stashes</h2></div><div id="s-stashes"></div></div>
+      <div class="card"><div class="card-h"><h2>Remotes &amp; config</h2></div><div id="s-remotes"></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="tooltip" class="tooltip hidden"></div>
+
+<script src="charts.js"></script>
+<script src="graph.js"></script>
+<script src="netgraph.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
