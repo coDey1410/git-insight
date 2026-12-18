@@ -1,0 +1,3 @@
+include LICENSE README.md CHANGELOG.md
+recursive-include git_insight/web *
+recursive-include tests *.py

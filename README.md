@@ -36,12 +36,18 @@ No dependencies: Python 3.9+ and `git`. Works offline. Read-only — it never ch
 ## Install
 
 ```bash
-pip3 install --user ~/Documents/git-insight   # adds the `git-insight` command
-# or, without installing, from this folder:
+pipx install git-insight       # recommended
+# or
+pip install git-insight
+```
+
+From a clone of this repo, without installing:
+
+```bash
 python3 -m git_insight /path/to/repo
 ```
 
-On macOS's built-in Python the command lands in `~/Library/Python/3.9/bin`. Add it to your PATH once:
+If you use `pip install --user` with macOS's built-in Python, the command lands in `~/Library/Python/3.9/bin`. Add it to your PATH once:
 
 ```bash
 echo 'export PATH="$HOME/Library/Python/3.9/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
@@ -77,6 +83,8 @@ The server listens on `127.0.0.1` only and rejects requests with a foreign `Host
 ```bash
 python3 -m unittest
 ```
+
+See [CHANGELOG.md](CHANGELOG.md) for changes and [RELEASING.md](RELEASING.md) for how releases are published.
 
 ## License
 
