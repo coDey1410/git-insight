@@ -36,10 +36,18 @@ No dependencies: Python 3.9+ and `git`. Works offline. Read-only — it never ch
 ## Install
 
 ```bash
-pip install .            # from this folder, adds the `git-insight` command
-# or, without installing:
-python3 -m git_insight
+pip3 install --user ~/Documents/git-insight   # adds the `git-insight` command
+# or, without installing, from this folder:
+python3 -m git_insight /path/to/repo
 ```
+
+On macOS's built-in Python the command lands in `~/Library/Python/3.9/bin`. Add it to your PATH once:
+
+```bash
+echo 'export PATH="$HOME/Library/Python/3.9/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
+
+Because the command is named `git-insight`, Git also picks it up as a subcommand: `git insight` works too.
 
 ## Use
 
